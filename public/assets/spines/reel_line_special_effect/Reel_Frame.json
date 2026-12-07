@@ -1,0 +1,139 @@
+{
+"skeleton": {
+	"hash": "VRuaa6hUOVQ",
+	"spine": "4.2.35",
+	"x": -45.88,
+	"y": -367.2,
+	"width": 316,
+	"height": 693,
+	"images": "./new/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "bone", "parent": "root", "x": 112.12, "y": -20.7 }
+],
+"slots": [
+	{ "name": "lightning_spin_v2_001", "bone": "bone", "attachment": "lightning_spin_v2_001", "blend": "additive" },
+	{ "name": "lightning_spin_v2_002", "bone": "bone", "color": "ffffff7f", "attachment": "lightning_spin_v2_001", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"lightning_spin_v2_001": {
+				"lightning_spin_v2_001": { "width": 316, "height": 693 },
+				"lightning_spin_v2_003": { "width": 316, "height": 693 },
+				"lightning_spin_v2_005": { "width": 316, "height": 693 },
+				"lightning_spin_v2_007": { "width": 316, "height": 693 },
+				"lightning_spin_v2_009": { "width": 316, "height": 693 },
+				"lightning_spin_v2_011": { "width": 316, "height": 693 },
+				"lightning_spin_v2_013": { "width": 316, "height": 693 },
+				"lightning_spin_v2_015": { "width": 316, "height": 693 },
+				"lightning_spin_v2_017": { "width": 316, "height": 693 },
+				"lightning_spin_v2_019": { "width": 316, "height": 693 },
+				"lightning_spin_v2_021": { "width": 316, "height": 693 },
+				"lightning_spin_v2_023": { "width": 316, "height": 693 },
+				"lightning_spin_v2_025": { "width": 316, "height": 693 },
+				"lightning_spin_v2_027": { "width": 316, "height": 693 },
+				"lightning_spin_v2_029": { "width": 316, "height": 693 },
+				"lightning_spin_v2_031": { "width": 316, "height": 693 },
+				"lightning_spin_v2_033": { "width": 316, "height": 693 },
+				"lightning_spin_v2_035": { "width": 316, "height": 693 },
+				"lightning_spin_v2_037": { "width": 316, "height": 693 },
+				"lightning_spin_v2_039": { "width": 316, "height": 693 },
+				"lightning_spin_v2_041": { "width": 316, "height": 693 },
+				"lightning_spin_v2_043": { "width": 316, "height": 693 },
+				"lightning_spin_v2_045": { "width": 316, "height": 693 },
+				"lightning_spin_v2_047": { "width": 316, "height": 693 }
+			},
+			"lightning_spin_v2_002": {
+				"lightning_spin_v2_001": { "width": 316, "height": 693 },
+				"lightning_spin_v2_003": { "width": 316, "height": 693 },
+				"lightning_spin_v2_005": { "width": 316, "height": 693 },
+				"lightning_spin_v2_007": { "width": 316, "height": 693 },
+				"lightning_spin_v2_009": { "width": 316, "height": 693 },
+				"lightning_spin_v2_011": { "width": 316, "height": 693 },
+				"lightning_spin_v2_013": { "width": 316, "height": 693 },
+				"lightning_spin_v2_015": { "width": 316, "height": 693 },
+				"lightning_spin_v2_017": { "width": 316, "height": 693 },
+				"lightning_spin_v2_019": { "width": 316, "height": 693 },
+				"lightning_spin_v2_021": { "width": 316, "height": 693 },
+				"lightning_spin_v2_023": { "width": 316, "height": 693 },
+				"lightning_spin_v2_025": { "width": 316, "height": 693 },
+				"lightning_spin_v2_027": { "width": 316, "height": 693 },
+				"lightning_spin_v2_029": { "width": 316, "height": 693 },
+				"lightning_spin_v2_031": { "width": 316, "height": 693 },
+				"lightning_spin_v2_033": { "width": 316, "height": 693 },
+				"lightning_spin_v2_035": { "width": 316, "height": 693 },
+				"lightning_spin_v2_037": { "width": 316, "height": 693 },
+				"lightning_spin_v2_039": { "width": 316, "height": 693 },
+				"lightning_spin_v2_041": { "width": 316, "height": 693 },
+				"lightning_spin_v2_043": { "width": 316, "height": 693 },
+				"lightning_spin_v2_045": { "width": 316, "height": 693 },
+				"lightning_spin_v2_047": { "width": 316, "height": 693 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"lightning_spin_v2_001": {
+				"attachment": [
+					{ "time": 0.0333, "name": "lightning_spin_v2_003" },
+					{ "time": 0.0667, "name": "lightning_spin_v2_005" },
+					{ "time": 0.1, "name": "lightning_spin_v2_007" },
+					{ "time": 0.1333, "name": "lightning_spin_v2_009" },
+					{ "time": 0.1667, "name": "lightning_spin_v2_011" },
+					{ "time": 0.2, "name": "lightning_spin_v2_013" },
+					{ "time": 0.2333, "name": "lightning_spin_v2_015" },
+					{ "time": 0.2667, "name": "lightning_spin_v2_017" },
+					{ "time": 0.3, "name": "lightning_spin_v2_019" },
+					{ "time": 0.3333, "name": "lightning_spin_v2_021" },
+					{ "time": 0.3667, "name": "lightning_spin_v2_023" },
+					{ "time": 0.4, "name": "lightning_spin_v2_025" },
+					{ "time": 0.4333, "name": "lightning_spin_v2_027" },
+					{ "time": 0.4667, "name": "lightning_spin_v2_029" },
+					{ "time": 0.5, "name": "lightning_spin_v2_031" },
+					{ "time": 0.5333, "name": "lightning_spin_v2_033" },
+					{ "time": 0.5667, "name": "lightning_spin_v2_035" },
+					{ "time": 0.6, "name": "lightning_spin_v2_037" },
+					{ "time": 0.6333, "name": "lightning_spin_v2_039" },
+					{ "time": 0.6667, "name": "lightning_spin_v2_041" },
+					{ "time": 0.7, "name": "lightning_spin_v2_043" },
+					{ "time": 0.7333, "name": "lightning_spin_v2_045" },
+					{ "time": 0.7667, "name": "lightning_spin_v2_047" }
+				]
+			},
+			"lightning_spin_v2_002": {
+				"attachment": [
+					{ "time": 0.0333, "name": "lightning_spin_v2_003" },
+					{ "time": 0.0667, "name": "lightning_spin_v2_005" },
+					{ "time": 0.1, "name": "lightning_spin_v2_007" },
+					{ "time": 0.1333, "name": "lightning_spin_v2_009" },
+					{ "time": 0.1667, "name": "lightning_spin_v2_011" },
+					{ "time": 0.2, "name": "lightning_spin_v2_013" },
+					{ "time": 0.2333, "name": "lightning_spin_v2_015" },
+					{ "time": 0.2667, "name": "lightning_spin_v2_017" },
+					{ "time": 0.3, "name": "lightning_spin_v2_019" },
+					{ "time": 0.3333, "name": "lightning_spin_v2_021" },
+					{ "time": 0.3667, "name": "lightning_spin_v2_023" },
+					{ "time": 0.4, "name": "lightning_spin_v2_025" },
+					{ "time": 0.4333, "name": "lightning_spin_v2_027" },
+					{ "time": 0.4667, "name": "lightning_spin_v2_029" },
+					{ "time": 0.5, "name": "lightning_spin_v2_031" },
+					{ "time": 0.5333, "name": "lightning_spin_v2_033" },
+					{ "time": 0.5667, "name": "lightning_spin_v2_035" },
+					{ "time": 0.6, "name": "lightning_spin_v2_037" },
+					{ "time": 0.6333, "name": "lightning_spin_v2_039" },
+					{ "time": 0.6667, "name": "lightning_spin_v2_041" },
+					{ "time": 0.7, "name": "lightning_spin_v2_043" },
+					{ "time": 0.7333, "name": "lightning_spin_v2_045" },
+					{ "time": 0.7667, "name": "lightning_spin_v2_047" }
+				]
+			}
+		}
+	}
+}
+}

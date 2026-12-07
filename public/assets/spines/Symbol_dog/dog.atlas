@@ -1,0 +1,65 @@
+dog.png
+size:1218,222
+filter:Linear,Linear
+pma:true
+D body
+bounds:1070,98,82,83
+offsets:19,3,113,148
+rotate:90
+D face
+bounds:1155,103,60,58
+offsets:2,0,71,59
+D neckless
+bounds:1165,163,51,57
+D paper
+bounds:1155,34,67,59
+offsets:1,1,69,61
+rotate:90
+D tail
+bounds:1070,182,38,93
+offsets:0,1,38,94
+rotate:90
+D_R ear
+bounds:1103,22,36,45
+rotate:90
+D_eye  blink
+bounds:867,5,46,17
+offsets:1,2,48,20
+D_eye h blink
+bounds:915,5,46,17
+offsets:1,2,48,20
+D_eye h blink  1
+bounds:818,4,47,18
+offsets:1,3,49,22
+D_l ear
+bounds:1070,60,36,58
+rotate:90
+D_l hand
+bounds:1070,9,49,31
+rotate:90
+d_r hand
+bounds:710,2,14,18
+offsets:1,1,16,20
+rotate:90
+frame 1
+bounds:2,5,215,340
+offsets:1,1,217,342
+rotate:90
+frame 2
+bounds:344,6,214,135
+rotate:90
+frame 3
+bounds:818,24,196,157
+offsets:1,1,198,159
+rotate:90
+frame 4
+bounds:977,27,193,91
+rotate:90
+frame 5
+bounds:710,18,202,106
+offsets:1,1,204,108
+rotate:90
+frame 6
+bounds:481,7,213,227
+offsets:1,1,215,229
+rotate:90

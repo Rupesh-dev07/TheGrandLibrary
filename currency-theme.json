@@ -1,0 +1,7 @@
+{
+  "_help": "Look of the currency symbols built into GrandNumbers by the game-currency package (npm run currency-font). Keep them white: the coin and the symbol's colour come from configureCurrency({ badge }) in src/ui/currency.js. symbolScale: symbol size in its square (0.78 leaves room for a coin rim). engrave: a stamped edge (off for white). coin: leave empty (or a coin image next to this file, to bake it into the font).",
+  "coin": "",
+  "symbolColor": "#ffffff",
+  "symbolScale": 0.78,
+  "engrave": false
+}

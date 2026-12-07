@@ -1,0 +1,63 @@
+ullu.png
+size:655,530
+filter:Linear,Linear
+pma:true
+U_Spectacle
+bounds:561,16,52,47
+offsets:1,1,54,49
+rotate:90
+U_body
+bounds:2,5,181,281
+offsets:1,0,189,281
+rotate:90
+U_book
+bounds:285,12,179,83
+offsets:1,1,181,85
+rotate:90
+U_l close
+bounds:370,2,35,38
+offsets:1,1,37,40
+rotate:90
+U_l eye brow
+bounds:439,6,31,31
+offsets:1,1,33,33
+U_l half close
+bounds:410,2,35,27
+offsets:1,1,38,29
+rotate:90
+U_l wing
+bounds:519,70,72,122
+offsets:1,0,77,123
+rotate:90
+U_r close
+bounds:610,30,43,38
+offsets:1,1,45,40
+U_r eye brow
+bounds:472,8,45,29
+offsets:1,1,47,31
+U_r half close
+bounds:516,39,43,29
+offsets:2,1,46,31
+U_r wing
+bounds:516,144,88,137
+offsets:0,1,88,138
+rotate:90
+U_strap
+bounds:370,43,42,148
+frame 1
+bounds:2,188,215,340
+offsets:1,1,217,342
+frame 2
+bounds:434,393,214,135
+frame 3
+bounds:434,234,196,157
+offsets:1,1,198,159
+frame 4
+bounds:423,39,193,91
+rotate:90
+frame 5
+bounds:219,193,202,106
+offsets:1,1,204,108
+frame 6
+bounds:219,301,213,227
+offsets:1,1,215,229

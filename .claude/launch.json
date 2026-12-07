@@ -1,0 +1,44 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "grand-library",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 5171
+    },
+    {
+      "name": "reel-sandbox",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "D:/Pixi-New_Games/Reel_Sandbox",
+        "run",
+        "dev"
+      ],
+      "port": 5180
+    },
+    {
+      "name": "bitmap-fonts",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/bitmap-fonts/server.mjs"
+      ],
+      "port": 5190,
+      "autoPort": false
+    },
+    {
+      "name": "currency-font",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "currency-font"
+      ],
+      "port": 5191,
+      "autoPort": false
+    }
+  ]
+}

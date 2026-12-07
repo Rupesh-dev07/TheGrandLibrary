@@ -1,0 +1,66 @@
+info face="GrandNumbers" size=140 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=2,2
+common lineHeight=189 base=137 scaleW=2048 scaleH=512 pages=2 packed=0
+page id=0 file="GrandNumbers.webp"
+page id=1 file="GrandNumbers-currency.webp"
+chars count=60
+char id=48 x=727 y=2 width=153 height=168 xoffset=-28 yoffset=4 xadvance=99 page=0 chnl=15
+char id=49 x=1179 y=2 width=113 height=164 xoffset=-27 yoffset=6 xadvance=61 page=0 chnl=15
+char id=50 x=1031 y=2 width=146 height=166 xoffset=-27 yoffset=4 xadvance=94 page=0 chnl=15
+char id=51 x=286 y=2 width=138 height=176 xoffset=-27 yoffset=4 xadvance=86 page=0 chnl=15
+char id=52 x=1294 y=2 width=153 height=164 xoffset=-33 yoffset=6 xadvance=92 page=0 chnl=15
+char id=53 x=147 y=2 width=137 height=177 xoffset=-29 yoffset=3 xadvance=85 page=0 chnl=15
+char id=54 x=426 y=2 width=148 height=172 xoffset=-27 yoffset=0 xadvance=97 page=0 chnl=15
+char id=55 x=1449 y=2 width=141 height=164 xoffset=-31 yoffset=6 xadvance=82 page=0 chnl=15
+char id=56 x=882 y=2 width=147 height=168 xoffset=-29 yoffset=4 xadvance=91 page=0 chnl=15
+char id=57 x=576 y=2 width=149 height=171 xoffset=-27 yoffset=5 xadvance=97 page=0 chnl=15
+char id=32 x=0 y=0 width=0 height=0 xoffset=0 yoffset=0 xadvance=37 page=0 chnl=15
+char id=46 x=2 y=192 width=89 height=89 xoffset=-27 yoffset=82 xadvance=37 page=0 chnl=15
+char id=44 x=1879 y=2 width=91 height=105 xoffset=-27 yoffset=82 xadvance=38 page=0 chnl=15
+char id=36 x=2 y=2 width=143 height=188 xoffset=-27 yoffset=-5 xadvance=88 page=0 chnl=15
+char id=120 x=1592 y=2 width=162 height=151 xoffset=-34 yoffset=19 xadvance=95 page=0 chnl=15
+char id=43 x=1756 y=2 width=121 height=121 xoffset=-27 yoffset=33 xadvance=69 page=0 chnl=15
+char id=57344 x=2 y=2 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57345 x=137 y=2 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57346 x=272 y=2 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57347 x=407 y=2 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57348 x=542 y=2 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57349 x=677 y=2 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57350 x=812 y=2 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57351 x=2 y=137 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57352 x=137 y=137 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57353 x=272 y=137 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57354 x=407 y=137 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57355 x=542 y=137 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57356 x=677 y=137 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57357 x=812 y=137 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57358 x=2 y=272 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57359 x=137 y=272 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57360 x=272 y=272 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57361 x=407 y=272 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57362 x=542 y=272 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57363 x=677 y=272 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57364 x=812 y=272 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57365 x=2 y=407 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57366 x=137 y=407 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57367 x=272 y=407 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57368 x=407 y=407 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57369 x=542 y=407 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57370 x=677 y=407 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57371 x=812 y=407 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57372 x=2 y=542 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57373 x=137 y=542 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57374 x=272 y=542 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57375 x=407 y=542 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57376 x=542 y=542 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57377 x=677 y=542 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57378 x=812 y=542 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57379 x=2 y=677 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57380 x=137 y=677 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57381 x=272 y=677 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57382 x=407 y=677 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57383 x=542 y=677 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57384 x=677 y=677 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57385 x=812 y=677 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57386 x=2 y=812 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+char id=57387 x=137 y=812 width=131 height=131 xoffset=0 yoffset=23 xadvance=147 page=1 chnl=15
+kernings count=0

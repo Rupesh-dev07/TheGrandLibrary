@@ -1,0 +1,35 @@
+book.png
+size:1559,219
+filter:Linear,Linear
+pma:true
+book
+bounds:573,2,177,215
+offsets:19,0,213,217
+book-design
+bounds:1333,68,131,149
+offsets:0,1,132,150
+book-design-glow
+bounds:752,27,175,190
+offsets:3,4,181,198
+frame 1
+bounds:2,2,215,340
+offsets:1,1,217,342
+rotate:90
+frame 2
+bounds:1088,3,214,135
+rotate:90
+frame 3
+bounds:929,21,196,157
+offsets:1,1,198,159
+rotate:90
+frame 4
+bounds:1466,24,193,91
+rotate:90
+frame 5
+bounds:1225,15,202,106
+offsets:1,1,204,108
+rotate:90
+frame 6
+bounds:344,4,213,227
+offsets:1,1,215,229
+rotate:90

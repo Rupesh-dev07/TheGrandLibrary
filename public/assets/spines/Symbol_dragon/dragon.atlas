@@ -1,0 +1,55 @@
+dragon.png
+size:1456,223
+filter:Linear,Linear
+pma:true
+dragon body
+bounds:1317,144,77,119
+offsets:1,0,78,119
+rotate:90
+dragon head
+bounds:1219,121,100,96
+rotate:90
+dragon l arm
+bounds:947,5,43,60
+offsets:3,25,46,85
+dragon l hand
+bounds:992,26,39,36
+rotate:90
+dragon l wing
+bounds:1030,2,80,74
+dragon r hand
+bounds:1015,78,35,27
+offsets:0,0,35,30
+rotate:90
+dragon r wing
+bounds:869,4,76,61
+offsets:0,0,76,62
+dragon-r-palm
+bounds:573,2,24,21
+offsets:3,0,27,21
+egg back
+bounds:869,67,144,154
+offsets:1,2,146,157
+egg front
+bounds:1307,5,147,114
+offsets:6,7,159,142
+frame 1
+bounds:2,6,215,340
+offsets:1,1,217,342
+rotate:90
+frame 2
+bounds:732,7,214,135
+rotate:90
+frame 3
+bounds:573,25,196,157
+offsets:1,1,198,159
+rotate:90
+frame 4
+bounds:1112,22,193,91
+frame 5
+bounds:1015,115,202,106
+offsets:1,1,204,108
+frame 6
+bounds:344,8,213,227
+offsets:1,1,215,229
+rotate:90

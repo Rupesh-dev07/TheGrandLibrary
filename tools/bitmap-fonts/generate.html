@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bitmap Font Generator</title>
+<!-- Free (OFL) fonts close to the reference art -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@900&family=Lilita+One&family=Roboto:wght@700;900&display=block" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 16px; background: #1b1210; color: #f3e6c8;
+    font: 14px system-ui, sans-serif; }
+  button { padding: 8px 14px; margin-right: 8px; border-radius: 6px; border: 1px solid #8a6a2c;
+    background: #d4a94a; color: #120a06; font-weight: 700; cursor: pointer; }
+  #status { margin: 10px 0; color: #9fe39f; white-space: pre-line; }
+  .font { margin: 18px 0; }
+  .font h3 { margin: 0 0 6px; }
+  .sample { background: #3a2418; padding: 8px; border-radius: 6px; display: inline-block; }
+  .atlas { max-width: 100%; background:
+    repeating-conic-gradient(#2a1d17 0 25%, #33241c 0 50%) 0 0 / 24px 24px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<button id="save">Save all to project</button>
+<div id="status">Loading fonts…</div>
+<div id="out"></div>
+
+<script>
+// ---------------------------------------------------------------------------
+// FONT STYLES. Edit and reload to regenerate. Each one becomes
+// public/assets/fonts/bitmap/<name>.fnt + <name>.webp
+//   fill:    top-to-bottom gradient over the capital height
+//   strokes: outlines, drawn outermost first ({ width, color } or { width, gradient })
+//   glow:    soft outer glow
+//   shadow:  drop shadow { color, offsetY, blur }
+// ---------------------------------------------------------------------------
+const UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const LOWER = "abcdefghijklmnopqrstuvwxyz";
+const DIGITS = "0123456789";
+const PUNCT = " $.,!?:;-+x%'&/()#";
+
+const FONTS = [
+  {
+    // "SELECT FREE SPINS", "FREE SPINS", "WIN $250.50"
+    name: "GrandGold",
+    family: "Cinzel", weight: 900, size: 96,
+    chars: UPPER + DIGITS + " $.,!?:-+x%'&/",
+    letterSpacing: 2,
+    fill: [[0, "#fffbe2"], [0.35, "#ffdb5c"], [0.62, "#f0a52a"], [1, "#a4530b"]],
+    strokes: [{ width: 7, color: "#3b1a04" }],
+    glow: { color: "rgba(255,150,40,0.8)", blur: 18 },
+  },
+  {
+    // "STICKY WILDS"
+    name: "GrandCyan",
+    family: "Lilita One", weight: 400, size: 96,
+    chars: UPPER + DIGITS + " !.,-+x",
+    letterSpacing: 2,
+    fill: [[0, "#f2ffff"], [0.4, "#8ff6ff"], [1, "#18a9cc"]],
+    strokes: [{ width: 7, color: "#063a52" }],
+    glow: { color: "rgba(80,230,255,0.85)", blur: 20 },
+  },
+  {
+    // "RAINING WILDS"
+    name: "GrandYellow",
+    family: "Lilita One", weight: 400, size: 96,
+    chars: UPPER + DIGITS + " !.,-+x",
+    letterSpacing: 2,
+    fill: [[0, "#fffde0"], [0.4, "#fff04a"], [1, "#f59b0b"]],
+    strokes: [{ width: 7, color: "#6b2a02" }],
+    glow: { color: "rgba(255,190,40,0.85)", blur: 20 },
+  },
+  {
+    // the big "7" / "15" spin counts, multipliers
+    name: "GrandNumbers",
+    family: "Cinzel", weight: 900, size: 140,
+    chars: DIGITS + " .,$x+",
+    letterSpacing: 2,
+    fill: [[0, "#ffd6ff"], [0.45, "#ff4fd8"], [1, "#7a1fd0"]],
+    strokes: [
+      { width: 10, color: "#2a0a2e" },
+      { width: 6, gradient: [[0, "#fff1a8"], [0.5, "#f5b43a"], [1, "#a0560c"]] },
+    ],
+    glow: { color: "rgba(220,90,255,0.85)", blur: 22 },
+  },
+
+  // ---- HUD / board UI ----
+  {
+    // "MEGAWAYS™ 720" badge, ways count
+    name: "GrandMegaways",
+    family: "Roboto", weight: 900, size: 80,
+    chars: UPPER + DIGITS + " ,.x™",
+    letterSpacing: 1,
+    fill: [[0, "#fff6b8"], [0.45, "#ffd23f"], [0.7, "#e59a1a"], [1, "#b8650c"]],
+    strokes: [{ width: 5, color: "#3a1c06" }],
+    shadow: { color: "rgba(0,0,0,0.6)", offsetY: 4, blur: 4 },
+  },
+  {
+    // "WIN", "CREDIT", "BET" labels
+    name: "GrandLabel",
+    family: "Roboto", weight: 900, size: 72,
+    chars: UPPER + DIGITS + PUNCT,
+    letterSpacing: 1,
+    fill: [[0, "#fff3a0"], [0.5, "#ffd23a"], [1, "#f29a12"]],
+    strokes: [{ width: 3, color: "#4a2306" }],
+    shadow: { color: "rgba(0,0,0,0.65)", offsetY: 4, blur: 5 },
+  },
+  {
+    // "$ 250.50", "FREE SPINS COMPLETED", credit / bet values, messages
+    name: "GrandWhite",
+    family: "Roboto", weight: 700, size: 72,
+    chars: UPPER + LOWER + DIGITS + PUNCT,
+    letterSpacing: 1,
+    fill: [[0, "#ffffff"], [0.6, "#ffffff"], [1, "#d9d2c8"]],
+    strokes: [{ width: 3, color: "#2a1a10" }],
+    shadow: { color: "rgba(0,0,0,0.65)", offsetY: 4, blur: 5 },
+  },
+];
+
+const ATLAS_WIDTH = 2048;
+const GAP = 2; // px between glyphs in the atlas
+
+// ---------------------------------------------------------------------------
+
+const results = [];
+
+function gradient(ctx, stops, top, bottom) {
+  const g = ctx.createLinearGradient(0, top, 0, bottom);
+  for (const [at, color] of stops) g.addColorStop(at, color);
+  return g;
+}
+
+/** one glyph on its own canvas, trimmed, with BMFont offsets */
+function renderGlyph(style, ch, metrics) {
+  const { font, ascent, descent, capHeight } = metrics;
+  const outline = style.strokes.reduce((w, s) => Math.max(w, s.width), 0);
+  const shadowReach = style.shadow ? Math.abs(style.shadow.offsetY) + style.shadow.blur * 1.5 : 0;
+  const glowReach = style.glow ? style.glow.blur * 1.5 : 0;
+  const pad = Math.ceil(outline + Math.max(glowReach, shadowReach)) + 2;
+
+  const probe = document.createElement("canvas").getContext("2d");
+  probe.font = font;
+  const m = probe.measureText(ch);
+  const advance = Math.round(m.width + style.letterSpacing);
+  if (ch === " ") return { ch, advance, empty: true };
+
+  const left = Math.ceil(m.actualBoundingBoxLeft);
+  const right = Math.ceil(m.actualBoundingBoxRight);
+  const w = left + right + pad * 2;
+  const h = ascent + descent + pad * 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  ctx.font = font;
+  ctx.textBaseline = "alphabetic";
+  ctx.lineJoin = "round";
+  ctx.miterLimit = 2;
+
+  const x = pad + left;     // pen origin
+  const y = pad + ascent;   // baseline
+  const top = y - capHeight;
+
+  if (style.glow) {
+    ctx.save();
+    ctx.shadowColor = style.glow.color;
+    ctx.shadowBlur = style.glow.blur;
+    ctx.strokeStyle = style.glow.color;
+    ctx.lineWidth = outline * 2;
+    ctx.strokeText(ch, x, y);
+    ctx.strokeText(ch, x, y); // twice: stronger glow
+    ctx.restore();
+  }
+  if (style.shadow) {
+    // the outline's silhouette, offset down and blurred
+    ctx.save();
+    ctx.shadowColor = style.shadow.color;
+    ctx.shadowOffsetY = style.shadow.offsetY;
+    ctx.shadowBlur = style.shadow.blur;
+    ctx.fillStyle = ctx.strokeStyle = style.strokes[0]?.color ?? "#000";
+    ctx.lineWidth = outline * 2;
+    if (outline > 0) ctx.strokeText(ch, x, y);
+    ctx.fillText(ch, x, y);
+    ctx.restore();
+  }
+  for (const s of style.strokes) {
+    ctx.strokeStyle = s.gradient ? gradient(ctx, s.gradient, top, y) : s.color;
+    ctx.lineWidth = s.width * 2;
+    ctx.strokeText(ch, x, y);
+  }
+  ctx.fillStyle = gradient(ctx, style.fill, top, y);
+  ctx.fillText(ch, x, y);
+
+  // trim transparent edges
+  const data = ctx.getImageData(0, 0, w, h).data;
+  let minX = w, minY = h, maxX = -1, maxY = -1;
+  for (let py = 0; py < h; py++) {
+    for (let px = 0; px < w; px++) {
+      if (data[(py * w + px) * 4 + 3] > 2) {
+        if (px < minX) minX = px;
+        if (px > maxX) maxX = px;
+        if (py < minY) minY = py;
+        if (py > maxY) maxY = py;
+      }
+    }
+  }
+  if (maxX < 0) return { ch, advance, empty: true };
+  const tw = maxX - minX + 1;
+  const th = maxY - minY + 1;
+  const trimmed = document.createElement("canvas");
+  trimmed.width = tw;
+  trimmed.height = th;
+  trimmed.getContext("2d").drawImage(canvas, minX, minY, tw, th, 0, 0, tw, th);
+
+  return {
+    ch, advance, canvas: trimmed, width: tw, height: th,
+    xoffset: minX - x,   // from the pen position
+    yoffset: minY - pad, // from the top of the line
+  };
+}
+
+function buildFont(style) {
+  const font = `${style.weight} ${style.size}px "${style.family}"`;
+  const probe = document.createElement("canvas").getContext("2d");
+  probe.font = font;
+  const all = probe.measureText(style.chars + "Hgjpqy|");
+  const ascent = Math.ceil(all.fontBoundingBoxAscent ?? all.actualBoundingBoxAscent);
+  const descent = Math.ceil(all.fontBoundingBoxDescent ?? all.actualBoundingBoxDescent);
+  const capHeight = Math.ceil(probe.measureText("H").actualBoundingBoxAscent);
+  const metrics = { font, ascent, descent, capHeight };
+
+  const glyphs = [...new Set(style.chars)].map((ch) => renderGlyph(style, ch, metrics));
+
+  // shelf packing, tallest first
+  const placed = glyphs.filter((g) => !g.empty).sort((a, b) => b.height - a.height);
+  let x = GAP, y = GAP, shelf = 0;
+  for (const g of placed) {
+    if (x + g.width + GAP > ATLAS_WIDTH) {
+      x = GAP;
+      y += shelf + GAP;
+      shelf = 0;
+    }
+    g.x = x;
+    g.y = y;
+    x += g.width + GAP;
+    shelf = Math.max(shelf, g.height);
+  }
+  const usedH = y + shelf + GAP;
+  let atlasH = 64;
+  while (atlasH < usedH) atlasH *= 2;
+
+  const atlas = document.createElement("canvas");
+  atlas.width = ATLAS_WIDTH;
+  atlas.height = atlasH;
+  const actx = atlas.getContext("2d");
+  for (const g of placed) actx.drawImage(g.canvas, g.x, g.y);
+
+  // BMFont text format (Pixi: Assets.load("<name>.fnt"))
+  const lines = [
+    `info face="${style.name}" size=${style.size} bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=${GAP},${GAP}`,
+    `common lineHeight=${ascent + descent} base=${ascent} scaleW=${ATLAS_WIDTH} scaleH=${atlasH} pages=1 packed=0`,
+    `page id=0 file="${style.name}.webp"`,
+    `chars count=${glyphs.length}`,
+  ];
+  for (const g of glyphs) {
+    const id = g.ch.codePointAt(0);
+    lines.push(g.empty
+      ? `char id=${id} x=0 y=0 width=0 height=0 xoffset=0 yoffset=0 xadvance=${g.advance} page=0 chnl=15`
+      : `char id=${id} x=${g.x} y=${g.y} width=${g.width} height=${g.height} xoffset=${g.xoffset} yoffset=${g.yoffset} xadvance=${g.advance} page=0 chnl=15`);
+  }
+  lines.push("kernings count=0", "");
+
+  return { style, atlas, fnt: lines.join("\n"), glyphs, ascent, descent };
+}
+
+/** draws sample text with the generated atlas + .fnt data, like Pixi would */
+function sample(result, text) {
+  const map = new Map(result.glyphs.map((g) => [g.ch, g]));
+  const lineH = result.ascent + result.descent;
+  const width = [...text].reduce((w, ch) => w + (map.get(ch)?.advance ?? 0), 0) + 80;
+  const c = document.createElement("canvas");
+  c.width = width;
+  c.height = lineH + 60;
+  const ctx = c.getContext("2d");
+  let pen = 40;
+  for (const ch of text) {
+    const g = map.get(ch);
+    if (!g) continue;
+    if (!g.empty) ctx.drawImage(result.atlas, g.x, g.y, g.width, g.height,
+      pen + g.xoffset, 30 + g.yoffset, g.width, g.height);
+    pen += g.advance;
+  }
+  c.style.height = "70px";
+  return c;
+}
+
+const SAMPLES = {
+  GrandGold: "SELECT FREE SPINS  WIN $250.50",
+  GrandCyan: "STICKY WILDS",
+  GrandYellow: "RAINING WILDS",
+  GrandNumbers: "7 15 $250.50 x2",
+  GrandMegaways: "MEGAWAYS™ 720",
+  GrandLabel: "WIN CREDIT BET",
+  GrandWhite: "$ 250.50 FREE SPINS COMPLETED $99,999.99",
+};
+
+async function generate() {
+  for (const f of FONTS) await document.fonts.load(`${f.weight} ${f.size}px "${f.family}"`);
+  const out = document.getElementById("out");
+  out.innerHTML = "";
+  results.length = 0;
+  for (const style of FONTS) {
+    const r = buildFont(style);
+    results.push(r);
+    const box = out.appendChild(document.createElement("div"));
+    box.className = "font";
+    box.innerHTML = `<h3>${style.name} (${style.family}, ${r.atlas.width}x${r.atlas.height})</h3>`;
+    const s = box.appendChild(document.createElement("div"));
+    s.className = "sample";
+    s.appendChild(sample(r, SAMPLES[style.name] ?? style.chars));
+    box.appendChild(document.createElement("br"));
+    const img = box.appendChild(r.atlas);
+    img.className = "atlas";
+  }
+  document.getElementById("status").textContent = `Generated ${results.length} fonts. Click "Save all to project".`;
+}
+
+async function saveAll() {
+  const status = document.getElementById("status");
+  const saved = [];
+  for (const r of results) {
+    const png = await new Promise((res) => r.atlas.toBlob(res, "image/webp", 0.92));
+    for (const [name, body] of [[`${r.style.name}.webp`, png], [`${r.style.name}.fnt`, r.fnt]]) {
+      const resp = await fetch(`/save?name=${encodeURIComponent(name)}`, { method: "POST", body });
+      if (!resp.ok) throw new Error(`${name}: ${await resp.text()}`);
+      saved.push(name);
+    }
+  }
+  status.textContent = `Saved to public/assets/fonts/bitmap:\n${saved.join("\n")}`;
+  return saved;
+}
+window.saveAll = saveAll;
+
+document.getElementById("save").addEventListener("click", () =>
+  saveAll().catch((e) => (document.getElementById("status").textContent = "Save failed: " + e.message)));
+generate().catch((e) => (document.getElementById("status").textContent = "Failed: " + e.message));
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+bonus.png
+size:1529,222
+filter:Linear,Linear
+pma:true
+bonus
+bounds:1382,42,178,145
+offsets:0,0,179,146
+rotate:90
+bonus-glow
+bounds:490,5,215,164
+offsets:3,3,221,171
+rotate:90
+frame 1
+bounds:148,5,215,340
+offsets:1,1,217,342
+rotate:90
+frame 2
+bounds:656,6,214,135
+rotate:90
+frame 3
+bounds:1130,24,196,157
+offsets:1,1,198,159
+rotate:90
+frame 4
+bounds:1289,27,193,91
+rotate:90
+frame 5
+bounds:1022,18,202,106
+offsets:1,1,204,108
+rotate:90
+frame 6
+bounds:793,7,213,227
+offsets:1,1,215,229
+rotate:90
+magic-book
+bounds:2,2,218,144
+rotate:90

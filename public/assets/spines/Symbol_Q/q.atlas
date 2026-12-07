@@ -1,0 +1,14 @@
+q.png
+size:109,85
+filter:Linear,Linear
+pma:true
+Q
+bounds:2,2,66,73
+rotate:90
+blik_1
+bounds:2,70,94,13
+offsets:0,1,96,14
+star
+bounds:77,4,64,30
+offsets:0,0,64,31
+rotate:90

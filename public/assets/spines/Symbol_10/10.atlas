@@ -1,0 +1,14 @@
+10.png
+size:90,118
+filter:Linear,Linear
+pma:true
+10
+bounds:2,34,82,71
+rotate:90
+blik_1
+bounds:75,22,94,13
+offsets:0,1,96,14
+rotate:90
+star
+bounds:2,2,64,30
+offsets:0,0,64,31

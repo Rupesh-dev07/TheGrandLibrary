@@ -1,0 +1,48 @@
+info face="GrandYellow" size=96 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=2,2
+common lineHeight=110 base=89 scaleW=2048 scaleH=512 pages=1 packed=0
+page id=0 file="GrandYellow.webp"
+chars count=43
+char id=65 x=943 y=142 width=113 height=122 xoffset=-25 yoffset=-6 xadvance=65 page=0 chnl=15
+char id=66 x=295 y=2 width=103 height=123 xoffset=-22 yoffset=-6 xadvance=59 page=0 chnl=15
+char id=67 x=400 y=2 width=103 height=123 xoffset=-25 yoffset=-6 xadvance=56 page=0 chnl=15
+char id=68 x=505 y=2 width=107 height=123 xoffset=-23 yoffset=-6 xadvance=61 page=0 chnl=15
+char id=69 x=614 y=2 width=94 height=123 xoffset=-23 yoffset=-6 xadvance=49 page=0 chnl=15
+char id=70 x=710 y=2 width=94 height=123 xoffset=-24 yoffset=-6 xadvance=47 page=0 chnl=15
+char id=71 x=806 y=2 width=108 height=123 xoffset=-25 yoffset=-6 xadvance=62 page=0 chnl=15
+char id=72 x=1058 y=142 width=108 height=122 xoffset=-23 yoffset=-6 xadvance=64 page=0 chnl=15
+char id=73 x=916 y=2 width=91 height=123 xoffset=-25 yoffset=-6 xadvance=43 page=0 chnl=15
+char id=74 x=1009 y=2 width=95 height=123 xoffset=-26 yoffset=-6 xadvance=46 page=0 chnl=15
+char id=75 x=1168 y=142 width=108 height=122 xoffset=-23 yoffset=-6 xadvance=62 page=0 chnl=15
+char id=76 x=1106 y=2 width=92 height=123 xoffset=-24 yoffset=-6 xadvance=44 page=0 chnl=15
+char id=77 x=1278 y=142 width=133 height=122 xoffset=-23 yoffset=-6 xadvance=89 page=0 chnl=15
+char id=78 x=1830 y=142 width=109 height=121 xoffset=-23 yoffset=-5 xadvance=64 page=0 chnl=15
+char id=79 x=1200 y=2 width=116 height=123 xoffset=-25 yoffset=-6 xadvance=69 page=0 chnl=15
+char id=80 x=1413 y=142 width=102 height=122 xoffset=-24 yoffset=-6 xadvance=57 page=0 chnl=15
+char id=81 x=2 y=2 width=116 height=138 xoffset=-25 yoffset=-6 xadvance=70 page=0 chnl=15
+char id=82 x=1318 y=2 width=104 height=123 xoffset=-23 yoffset=-6 xadvance=59 page=0 chnl=15
+char id=83 x=1424 y=2 width=99 height=123 xoffset=-24 yoffset=-6 xadvance=53 page=0 chnl=15
+char id=84 x=1525 y=2 width=101 height=123 xoffset=-26 yoffset=-6 xadvance=50 page=0 chnl=15
+char id=85 x=1628 y=2 width=110 height=123 xoffset=-25 yoffset=-6 xadvance=62 page=0 chnl=15
+char id=86 x=1740 y=2 width=114 height=123 xoffset=-25 yoffset=-6 xadvance=65 page=0 chnl=15
+char id=87 x=1856 y=2 width=141 height=123 xoffset=-25 yoffset=-6 xadvance=93 page=0 chnl=15
+char id=88 x=2 y=142 width=113 height=123 xoffset=-24 yoffset=-6 xadvance=68 page=0 chnl=15
+char id=89 x=1517 y=142 width=113 height=122 xoffset=-27 yoffset=-6 xadvance=61 page=0 chnl=15
+char id=90 x=117 y=142 width=101 height=123 xoffset=-23 yoffset=-6 xadvance=56 page=0 chnl=15
+char id=48 x=220 y=142 width=110 height=123 xoffset=-24 yoffset=-6 xadvance=63 page=0 chnl=15
+char id=49 x=1632 y=142 width=88 height=122 xoffset=-26 yoffset=-6 xadvance=41 page=0 chnl=15
+char id=50 x=332 y=142 width=97 height=123 xoffset=-22 yoffset=-6 xadvance=52 page=0 chnl=15
+char id=51 x=120 y=2 width=98 height=124 xoffset=-24 yoffset=-7 xadvance=53 page=0 chnl=15
+char id=52 x=1722 y=142 width=106 height=122 xoffset=-25 yoffset=-6 xadvance=59 page=0 chnl=15
+char id=53 x=431 y=142 width=96 height=123 xoffset=-23 yoffset=-6 xadvance=52 page=0 chnl=15
+char id=54 x=529 y=142 width=103 height=123 xoffset=-24 yoffset=-6 xadvance=57 page=0 chnl=15
+char id=55 x=634 y=142 width=98 height=123 xoffset=-25 yoffset=-6 xadvance=50 page=0 chnl=15
+char id=56 x=734 y=142 width=103 height=123 xoffset=-24 yoffset=-6 xadvance=57 page=0 chnl=15
+char id=57 x=839 y=142 width=102 height=123 xoffset=-23 yoffset=-6 xadvance=56 page=0 chnl=15
+char id=32 x=0 y=0 width=0 height=0 xoffset=0 yoffset=0 xadvance=20 page=0 chnl=15
+char id=33 x=220 y=2 width=73 height=124 xoffset=-23 yoffset=-7 xadvance=30 page=0 chnl=15
+char id=46 x=183 y=267 width=73 height=73 xoffset=-25 yoffset=44 xadvance=24 page=0 chnl=15
+char id=44 x=106 y=267 width=75 height=80 xoffset=-21 yoffset=46 xadvance=31 page=0 chnl=15
+char id=45 x=258 y=267 width=96 height=68 xoffset=-23 yoffset=31 xadvance=52 page=0 chnl=15
+char id=43 x=2 y=267 width=102 height=102 xoffset=-23 yoffset=5 xadvance=60 page=0 chnl=15
+char id=120 x=1941 y=142 width=102 height=104 xoffset=-24 yoffset=13 xadvance=55 page=0 chnl=15
+kernings count=0

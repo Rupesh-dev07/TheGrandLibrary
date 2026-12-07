@@ -1,0 +1,29 @@
+key.png
+size:1239,219
+filter:Linear,Linear
+pma:true
+frame 1
+bounds:2,2,215,340
+offsets:1,1,217,342
+rotate:90
+frame 2
+bounds:732,3,214,135
+rotate:90
+frame 3
+bounds:573,21,196,157
+offsets:1,1,198,159
+rotate:90
+frame 4
+bounds:1146,24,193,91
+rotate:90
+frame 5
+bounds:1038,15,202,106
+offsets:1,1,204,108
+rotate:90
+frame 6
+bounds:344,4,213,227
+offsets:1,1,215,229
+rotate:90
+key
+bounds:869,48,169,167
+rotate:90
