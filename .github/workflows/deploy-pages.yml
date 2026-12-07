@@ -1,0 +1,56 @@
+# Builds a playable demo of the game and publishes it to GitHub Pages
+# on every push to main: https://rupesh-dev07.github.io/TheGrandLibrary/
+#
+# The demo uses the built-in mock server (no game backend needed) and
+# relative paths, so it works under any URL, including an iframe in the portfolio.
+name: Deploy demo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build demo
+        run: npm run build
+        env:
+          VITE_PUBLIC_BASE: ./
+          # Spins come from the built-in mock server until the demo RTP engine is live.
+          # Then delete VITE_MOCK_SERVER and set VITE_BASE_URL to the engine,
+          # e.g. VITE_BASE_URL: https://demo.ai6games.com/<engine path>
+          VITE_MOCK_SERVER: "true"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: S0006
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

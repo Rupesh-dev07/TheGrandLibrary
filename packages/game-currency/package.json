@@ -1,0 +1,27 @@
+{
+  "name": "game-currency",
+  "version": "1.0.0",
+  "description": "Player currency for the slot games: formats, coin badges with the currency symbol, and a tool that builds the symbols into each game's bitmap number font.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./pixi": "./src/pixi.js",
+    "./dev": "./dev/currencyTest.js"
+  },
+  "files": [
+    "src",
+    "dev",
+    "tools",
+    "icons",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "pixi.js": "^8.0.0",
+    "gsap": "^3.12.0"
+  },
+  "peerDependenciesMeta": {
+    "gsap": {
+      "optional": true
+    }
+  }
+}

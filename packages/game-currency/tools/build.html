@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Currency icons into bitmap fonts</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 24px; background: #1b1712; color: #f0e6d2; }
+  button { font: inherit; padding: 8px 16px; cursor: pointer; }
+  pre { background: #0e0b08; padding: 12px; max-height: 320px; overflow: auto; }
+  canvas { background: #444; max-width: 100%; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h1>Currency icons → bitmap fonts</h1>
+<p>Builds the currency symbols (white, on transparent; taken from <code>icons/</code> without
+their coloured circles, every symbol scaled to the same size) into this game's bitmap number
+font(s), as characters U+E000 + glyph on an extra font page. The game draws the coin behind
+them (<code>configureCurrency({ badge })</code>). Safe to run again: earlier currency characters
+are replaced. Re-run after regenerating a font, or after a new package version adds currencies.</p>
+<button id="build">Build</button>
+<pre id="log"></pre>
+<div id="pages"></div>
+<script type="module">
+import { CURRENCIES, CURRENCY_GLYPH_BASE } from "/currencies.js";
+let CURRENCY_FONTS = [];
+
+let theme = null, coinImage = null;
+const log = (line) => (document.getElementById("log").textContent += line + "\n");
+const load = (src) => new Promise((ok, fail) => {
+  const img = new Image();
+  img.onload = () => ok(img);
+  img.onerror = () => fail(new Error("could not load " + src));
+  img.src = src;
+});
+const save = async (name, blob) => {
+  const res = await fetch("/save?name=" + encodeURIComponent(name), { method: "POST", body: blob });
+  if (!res.ok) throw new Error(`saving ${name}: ${await res.text()}`);
+  log("saved " + name);
+};
+
+// ---- themed icons: symbol only (from the original icon) on the game's coin --
+
+/**
+ * The symbol of an original icon (a symbol on a coloured circle) as a white
+ * mask on transparent. Works for any symbol colour: it keeps what differs
+ * from the circle's own colour (measured on a ring near its edge).
+ */
+function extractSymbol(img) {
+  const S = 200;
+  const c = document.createElement("canvas");
+  c.width = c.height = S;
+  const g = c.getContext("2d", { willReadFrequently: true });
+  g.drawImage(img, 0, 0, S, S);
+  const data = g.getImageData(0, 0, S, S);
+  const px = data.data, R = S / 2;
+  const at = (x, y) => (Math.round(y) * S + Math.round(x)) * 4;
+  // circle colour: median of a ring at 86-92% of the radius
+  const ring = [[], [], []];
+  for (let a = 0; a < 360; a += 3) for (const f of [0.86, 0.89, 0.92]) {
+    const i = at(R + Math.cos(a * Math.PI / 180) * R * f, R + Math.sin(a * Math.PI / 180) * R * f);
+    if (px[i + 3] > 250) for (let k = 0; k < 3; k++) ring[k].push(px[i + k]);
+  }
+  const bg = ring.map((list) => list.sort((p, q) => p - q)[list.length >> 1]);
+  const dist = (i) => Math.hypot(px[i] - bg[0], px[i + 1] - bg[1], px[i + 2] - bg[2]);
+  // the symbol's "full strength" difference: 90th percentile inside the circle
+  const diffs = [];
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    if (Math.hypot(x - R, y - R) < R * 0.82) { const d = dist((y * S + x) * 4); if (d > 30) diffs.push(d); }
+  }
+  diffs.sort((p, q) => p - q);
+  const full = Math.max(60, diffs[Math.floor(diffs.length * 0.9)] ?? 255) * 0.75;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const i = (y * S + x) * 4;
+    const r = Math.hypot(x - R, y - R) / R;
+    const edge = r < 0.9 ? 1 : r < 0.95 ? (0.95 - r) / 0.05 : 0; // never the circle's own rim
+    const alpha = Math.min(1, Math.max(0, (dist(i) - 18) / full)) * edge * (px[i + 3] / 255);
+    px[i] = px[i + 1] = px[i + 2] = 255;
+    px[i + 3] = Math.round(alpha * 255);
+  }
+  g.putImageData(data, 0, 0);
+  return normalise(c);
+}
+
+/**
+ * Every symbol the same size: crops the mask to the symbol's real outline
+ * and scales it so its larger side fills NORMAL of the square, centred.
+ * (The original icons draw their symbols at very different sizes.)
+ */
+const NORMAL = 0.8;
+function normalise(mask) {
+  const S = mask.width;
+  const px = mask.getContext("2d").getImageData(0, 0, S, S).data;
+  let x0 = S, y0 = S, x1 = -1, y1 = -1;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    if (px[(y * S + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 < 0) return mask; // nothing found: leave it
+  const w = x1 - x0 + 1, h = y1 - y0 + 1;
+  const scale = (S * NORMAL) / Math.max(w, h);
+  const out = document.createElement("canvas");
+  out.width = out.height = S;
+  const g = out.getContext("2d");
+  g.imageSmoothingQuality = "high";
+  g.drawImage(mask, x0, y0, w, h, (S - w * scale) / 2, (S - h * scale) / 2, w * scale, h * scale);
+  return out;
+}
+
+/** the mask recoloured */
+function tinted(mask, color) {
+  const c = document.createElement("canvas");
+  c.width = mask.width; c.height = mask.height;
+  const g = c.getContext("2d");
+  g.drawImage(mask, 0, 0);
+  g.globalCompositeOperation = "source-in";
+  g.fillStyle = color;
+  g.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+
+/**
+ * The symbol into the font page at (x, y), in a size px square, on
+ * transparent: the game draws the coin behind it (currencyBadge). With
+ * theme.coin set, the coin is baked in instead.
+ */
+function drawThemedIcon(g, symbol, x, y, size, theme, coin) {
+  if (coin) g.drawImage(coin, x, y, size, size);
+  const s = size * theme.symbolScale, o = (size - s) / 2;
+  if (theme.engrave) {
+    // stamped in: a light edge below, a dark edge above
+    const d = Math.max(1, size * 0.012);
+    g.globalAlpha = 0.55; g.drawImage(tinted(symbol, "#fff3c4"), x + o, y + o + d, s, s);
+    g.globalAlpha = 0.4; g.drawImage(tinted(symbol, "#2a1404"), x + o, y + o - d, s, s);
+    g.globalAlpha = 1;
+  }
+  g.drawImage(tinted(symbol, theme.symbolColor), x + o, y + o, s, s);
+}
+
+async function buildFont(fontName, icons) {
+  const fnt = await (await fetch(`/fonts/${fontName}.fnt`)).text();
+  const pageName = `${fontName}-currency.webp`;
+  // drop what an earlier run added: currency characters and their page
+  let lines = fnt.split(/\r?\n/).filter((line) => {
+    const id = line.match(/^char id=(\d+)/);
+    if (id && +id[1] >= CURRENCY_GLYPH_BASE && +id[1] < CURRENCY_GLYPH_BASE + 0x100) return false;
+    return !line.includes(`file="${pageName}"`);
+  });
+  const common = lines.find((l) => l.startsWith("common"));
+  const lineHeight = +common.match(/lineHeight=(\d+)/)[1];
+  const base = +common.match(/base=(\d+)/)[1];
+  const pages = lines.filter((l) => l.startsWith("page ")).length;
+  // size and place the icon by the digit "0": as tall as the digit's body,
+  // centred on it (the digit glyph includes its glow, so take 78% of it)
+  const zero = lines.find((l) => l.startsWith("char id=48 "));
+  const num = (key) => +zero.match(new RegExp(`${key}=(-?\\d+)`))[1];
+  const size = Math.round(num("height") * 0.78);
+  const centre = num("yoffset") + num("height") / 2;
+  const yoffset = Math.round(centre - size / 2);
+  const gap = Math.round(size * 0.12);
+
+  // the icon page
+  const pad = 2, cell = size + pad * 2;
+  // as many per row as fit 1024 px, so the page stays small (1024 x 1024)
+  const cols = Math.max(1, Math.min(icons.length, Math.floor(1024 / cell)));
+  const rows = Math.ceil(icons.length / cols);
+  const pow2 = (n) => 2 ** Math.ceil(Math.log2(n));
+  const canvas = document.createElement("canvas");
+  canvas.width = pow2(cols * cell);
+  canvas.height = pow2(rows * cell);
+  const g = canvas.getContext("2d");
+  g.imageSmoothingQuality = "high";
+  const chars = icons.map(({ code, glyph, symbol }, i) => {
+    const x = (i % cols) * cell + pad, y = Math.floor(i / cols) * cell + pad;
+    drawThemedIcon(g, symbol, x, y, size, theme, coinImage);
+    return `char id=${CURRENCY_GLYPH_BASE + glyph} x=${x} y=${y} width=${size} height=${size} ` +
+      `xoffset=0 yoffset=${yoffset} xadvance=${size + gap} page=${pages} chnl=15`;
+  });
+  document.getElementById("pages").appendChild(canvas);
+  const blob = await new Promise((ok) => canvas.toBlob(ok, "image/webp", 0.95));
+
+  // the .fnt: one more page, the currency characters after the others
+  const lastPage = lines.map((l) => l.startsWith("page ")).lastIndexOf(true);
+  lines.splice(lastPage + 1, 0, `page id=${pages} file="${pageName}"`);
+  lines = lines.map((l) => l.startsWith("common") ? l.replace(/pages=\d+/, `pages=${pages + 1}`) : l);
+  const lastChar = lines.map((l) => l.startsWith("char id=")).lastIndexOf(true);
+  lines.splice(lastChar + 1, 0, ...chars);
+  const count = lines.filter((l) => l.startsWith("char id=")).length;
+  lines = lines.map((l) => l.startsWith("chars count=") ? `chars count=${count}` : l);
+
+  await save(pageName, blob);
+  await save(`${fontName}.fnt`, new Blob([lines.join("\n")], { type: "text/plain" }));
+  log(`${fontName}: ${icons.length} icons, ${size}px, line height ${lineHeight}, base ${base}`);
+}
+
+document.getElementById("build").onclick = async () => {
+  document.getElementById("log").textContent = "";
+  try {
+    const config = await (await fetch("/config.json")).json();
+    CURRENCY_FONTS = config.fonts;
+    log(`fonts: ${config.fonts.join(", ")} in ${config.fontsDir}`);
+    theme = await (await fetch("/theme.json")).json();
+    coinImage = theme.coin ? await load(`/coin/${theme.coin}`) : null;
+    log(`theme: symbol ${theme.symbolColor}${theme.coin ? ", coin " + theme.coin + " baked in" : ", no background (the game draws it)"}`);
+    const icons = [];
+    for (const [code, { glyph }] of Object.entries(CURRENCIES)) {
+      // only the symbol of the original icon, not its coloured circle
+      icons.push({ code, glyph, symbol: extractSymbol(await load(`/icons/${code}.png`)) });
+    }
+    log(`${icons.length} icons loaded`);
+    for (const fontName of CURRENCY_FONTS) await buildFont(fontName, icons);
+    log("done");
+  } catch (error) {
+    log("ERROR: " + error.message);
+  }
+};
+</script>
+</body>
+</html>

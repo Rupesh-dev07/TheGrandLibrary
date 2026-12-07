@@ -2,9 +2,15 @@
 // Every function returns plain, already-parsed data or throws ApiError, so
 // the UI never has to know the raw response shape.
 import { http } from "./httpClient.js";
-import { SESSION } from "./session.js";
+import { SESSION, hasSession } from "./session.js";
+import * as mock from "./mockServer.js";
 
 export const GAME_ID = "S0006";
+
+// The mock server (mockServer.js) answers in the browser: always in the GitHub
+// Pages demo (VITE_MOCK_SERVER=true), and in `npm run dev` without a launch link.
+export const USE_MOCK =
+  import.meta.env.VITE_MOCK_SERVER === "true" || (import.meta.env.DEV && !hasSession());
 
 const PATH = {
   init: "/init",
@@ -17,6 +23,7 @@ const PATH = {
  * stops coming back from /init. Returns the server's response body.
  */
 export async function endRound(roundId) {
+  if (USE_MOCK) return mock.endRound(roundId);
   return post(PATH.roundEnd, {
     data: SESSION,
     game_id: GAME_ID,
@@ -70,6 +77,7 @@ const freeSpinAwards = (d) => ({
 
 /** Starts the session: balance, currency and bet limits */
 export async function initGame() {
+  if (USE_MOCK) return mock.initGame();
   const data = await post(PATH.init, { data: SESSION });
   const user = data.userresponse ?? {};
   const limits = data.gameData?.betLimits ?? {};
@@ -120,6 +128,7 @@ export async function initGame() {
  *               spins won on a normal spin); otherwise true
  */
 export async function spin(betAmount, roundId = "", feature = null) {
+  if (USE_MOCK) return mock.spin(betAmount, roundId, feature);
   const data = await post(PATH.spin, {
     data: SESSION,
     game_id: GAME_ID,

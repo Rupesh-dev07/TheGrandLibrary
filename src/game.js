@@ -10,7 +10,7 @@ import { store } from "./ui/store.js";
 import { getScaleInfo } from "./utils/scaleManager.js";
 import { createBoard } from "./reels/board.js";
 import { TweenManager } from "./tween/TweenManager.js";
-import { initGame } from "./api/gameApi.js";
+import { initGame, USE_MOCK } from "./api/gameApi.js";
 import { hasSession } from "./api/session.js";
 import { loadSpines } from "./spine/spineLoader.js";
 import { sound } from "./audio/sound.js";
@@ -29,7 +29,7 @@ async function startSession() {
   // otherwise (USD when neither does)
   const urlCurrency = new URLSearchParams(window.location.search).get("cur");
   if (urlCurrency) store.setState({ currency: setCurrency(urlCurrency) });
-  if (!hasSession()) {
+  if (!hasSession() && !USE_MOCK) {
     console.error("Session missing: open the game with its launch link (?<params>).");
     store.setState({
       message: { gold: "", main: "NO SESSION", sub: "OPEN THE GAME FROM ITS LAUNCH LINK" },

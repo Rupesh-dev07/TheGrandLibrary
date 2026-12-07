@@ -1,5 +1,5 @@
 // The Grand Library's settings for the shared currency package
-// (game-currency, in ../game-currency): formats, coin badges and the
+// (game-currency, in packages/game-currency): formats, coin badges and the
 // symbols in GrandNumbers all come from there. Everything else in the game
 // imports currency things from this file.
 import { configureCurrency } from "game-currency";

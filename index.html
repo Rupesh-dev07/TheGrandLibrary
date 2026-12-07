@@ -69,18 +69,10 @@
     <script type="module" src="/src/main.jsx"></script>
 
     <script>
-      // Vite fills %VITE_ASSET_BASE% from .env (same base as src/utils/assetUrl.js);
-      // left unreplaced when the variable is missing, so fall back to same origin.
-      const RAW_ASSET_BASE = "%VITE_ASSET_BASE%";
-      const ASSET_BASE = RAW_ASSET_BASE.startsWith("%")
-        ? ""
-        : RAW_ASSET_BASE.replace(/\/+$/, "");
-      // same as src/utils/assetUrl.js (this script can't import it)
-      const ASSET_QUERY = ASSET_BASE.includes("ik.imagekit.io")
-        ? "?tr=orig-true"
-        : "";
-      const assetUrl = (path) =>
-        `${ASSET_BASE}/${path.replace(/^\/+/, "")}${ASSET_QUERY}`;
+      // Vite fills %BASE_URL% with the build's base path; same rule as
+      // src/utils/assetUrl.js (this script can't import it)
+      const ASSET_BASE = "%BASE_URL%".replace(/\/+$/, "");
+      const assetUrl = (path) => `${ASSET_BASE}/${path.replace(/^\/+/, "")}`;
       const LOADER_GIF = assetUrl("/assets/sprites/loader/loader.gif");
 
       /* Prevent scroll/gesture on mobile */

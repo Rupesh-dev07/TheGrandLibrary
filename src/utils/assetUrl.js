@@ -1,19 +1,9 @@
-// Every file under public/ is requested through assetUrl(), so the game can
-// be served from a CDN or a subfolder. Set VITE_ASSET_BASE in .env to the URL
-// public/ was uploaded to; leave it empty to load from the same origin.
-// `npm run dev` always serves the local public/ folder, so new art can be
-// tested before it has been uploaded to the CDN.
-const ASSET_BASE = import.meta.env.DEV
-  ? ""
-  : (import.meta.env.VITE_ASSET_BASE ?? "").replace(/\/+$/, "");
-
-// ImageKit picks an image's format from the request's Accept header. Pixi
-// fetches images in a worker, which sends "*/*", so a .webp comes back as a
-// PNG about 10x the size (Gonzo: ~13 MB becomes ~130 MB). This asks for the
-// file exactly as uploaded. Pixi copies the query from a sheet's or atlas's
-// URL onto its image pages.
-const QUERY = ASSET_BASE.includes("ik.imagekit.io") ? "?tr=orig-true" : "";
+// Every file under public/ is requested through assetUrl(). Assets are served
+// with the game itself, from the build's base path (vite.config.js `base`):
+//   npm run dev            -> /assets/...
+//   npm run build          -> /S0008/assets/...
+//   GitHub Pages demo      -> ./assets/...  (relative, works under any folder)
+const ASSET_BASE = import.meta.env.BASE_URL.replace(/\/+$/, "");
 
 /** assetUrl("/assets/fonts/Roboto-Bold.ttf") -> "<base>/assets/fonts/Roboto-Bold.ttf" */
-export const assetUrl = (path) =>
-  `${ASSET_BASE}/${path.replace(/^\/+/, "")}${QUERY}`;
+export const assetUrl = (path) => `${ASSET_BASE}/${path.replace(/^\/+/, "")}`;

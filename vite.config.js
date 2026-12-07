@@ -18,7 +18,8 @@ function fullReloadOnSave() {
 
 
 export default defineConfig(({ command }) => ({
-  base: command === "build" ? "/S0006/" : "/",
+  // VITE_PUBLIC_BASE overrides the build path (the GitHub Pages demo build uses "./").
+  base: command === "build" ? process.env.VITE_PUBLIC_BASE || "/S0006/" : "/",
   plugins: [react(), fullReloadOnSave()],
   resolve: {
     // the shared game-currency package (a linked folder) uses the game's own
